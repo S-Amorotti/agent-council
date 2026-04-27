@@ -52,7 +52,7 @@ jobs:
         run: echo "version=${GITHUB_REF#refs/tags/v}" >> "$GITHUB_OUTPUT"
 
       - name: Build and push server image
-        uses: docker/build-push-action@v5
+        uses: docker/build-push-action@v7
         with:
           context: .
           file: docker/server.Dockerfile
@@ -63,7 +63,7 @@ jobs:
             ${{ secrets.DOCKERHUB_USERNAME }}/agent-council:${{ steps.tag.outputs.version }}
 
       - name: Build and push sandbox image
-        uses: docker/build-push-action@v5
+        uses: docker/build-push-action@v7
         with:
           context: .
           file: docker/sandbox.Dockerfile
