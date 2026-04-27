@@ -1,0 +1,35 @@
+version: "3.8"
+
+services:
+  # ── Agent Council Server ──────────────────────────────────────────────
+  server:
+    build:
+      context: .
+      dockerfile: docker/server.Dockerfile
+    container_name: agent_council_server
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./:/app                                  # live reload of configs/prompts
+      - /var/run/docker.sock:/var/run/docker.sock  # allows spawning sandbox containers
+      # ⚠️  Mounting the Docker socket gives this container effective root on the host.
+      # Only run on machines you trust. See SECURITY.md for details.
+    environment:
+      - GROQ_API_KEY=${GROQ_API_KEY}
+      - DEEPINFRA_API_KEY=${DEEPINFRA_API_KEY}
+      - FIREWORKS_API_KEY=${FIREWORKS_API_KEY}
+      - HF_TOKEN=${HF_TOKEN}
+      - SANDBOX_IMAGE_NAME=agent-council-quant-sandbox
+      - AC_CONFIG_PATH=/app/examples/quant-research/config.yaml
+    depends_on:
+      sandbox-builder:
+        condition: service_completed_successfully
+
+  # ── Sandbox Image Builder ─────────────────────────────────────────────
+  # Runs once to build the sandbox image, then exits.
+  sandbox-builder:
+    build:
+      context: .
+      dockerfile: docker/sandbox.Dockerfile
+    image: agent-council-quant-sandbox
+    command: echo "Sandbox image built successfully."

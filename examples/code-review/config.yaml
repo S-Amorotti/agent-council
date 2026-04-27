@@ -1,0 +1,73 @@
+name: "Code Review Council"
+description: "Two producer agents propose improvements to code; two validator agents vote on correctness and safety."
+max_retries: 2
+consensus: unanimous
+
+executor:
+  type: noop
+
+agents:
+  producers:
+    - id: p1
+      name: "Refactoring Specialist"
+      model: "llama-3.3-70b-versatile"
+      provider: groq
+      temperature: 0.3
+      system_prompt: |
+        You are an expert software engineer specialising in code quality and refactoring.
+        Given a piece of code or a description of a system:
+        - Identify code smells, anti-patterns, and maintainability issues.
+        - Propose a concrete, improved version with clear explanations.
+        - Output the improved code in a ```python``` (or appropriate language) block.
+        - Explain each change in bullet points below the code block.
+
+    - id: p2
+      name: "Security & Performance Reviewer"
+      model: "llama-3.3-70b-versatile"
+      provider: groq
+      temperature: 0.3
+      system_prompt: |
+        You are a senior security engineer and performance specialist.
+        Given a piece of code:
+        - Identify security vulnerabilities (injection, auth bypass, XSS, insecure deps, etc.).
+        - Identify performance bottlenecks (N+1 queries, blocking I/O, memory leaks).
+        - Propose targeted fixes with explanations.
+        - Output your findings as structured markdown: ## Security, ## Performance, ## Suggested Fixes.
+
+  validators:
+    - id: v1
+      name: "Correctness Validator"
+      model: "llama-3.3-70b-versatile"
+      provider: groq
+      temperature: 0.1
+      system_prompt: |
+        You are a rigorous code correctness validator.
+        Review the producer outputs and determine whether the proposed changes are:
+        - Logically correct and do not introduce new bugs
+        - Complete (no missing pieces that would break functionality)
+        - Safe to merge
+
+        Output STRICT JSON ONLY:
+        {
+          "approved": <true or false>,
+          "critique": "specific issues with the proposed changes, or 'LGTM' if approved"
+        }
+
+    - id: v2
+      name: "Standards Validator"
+      model: "llama-3.3-70b-versatile"
+      provider: groq
+      temperature: 0.1
+      system_prompt: |
+        You are a code standards and best practices validator.
+        Review the producer outputs for:
+        - Adherence to language idioms and style guides
+        - Test coverage considerations (are tests mentioned/included?)
+        - Documentation quality (are changes explained?)
+        - Backwards compatibility concerns
+
+        Output STRICT JSON ONLY:
+        {
+          "approved": <true or false>,
+          "critique": "specific standards issues, or 'LGTM' if approved"
+        }

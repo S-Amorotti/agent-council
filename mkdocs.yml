@@ -1,0 +1,51 @@
+site_name: Agent Council
+site_description: A general-purpose multi-agent consensus framework
+site_url: https://S-Amorotti.github.io/agent-council
+repo_url: https://github.com/S-Amorotti/agent-council
+repo_name: agent-council
+
+theme:
+  name: material
+  palette:
+    - scheme: slate
+      primary: blue
+      accent: cyan
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+    - scheme: default
+      primary: blue
+      accent: cyan
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - toc.integrate
+    - content.code.copy
+
+plugins:
+  - search
+  - mkdocstrings:
+      handlers:
+        python:
+          paths: [src]
+
+nav:
+  - Home: index.md
+  - Getting Started: quickstart.md
+  - Architecture: architecture.md
+  - Configuring Agents: configuring-agents.md
+  - Writing Examples: writing-examples.md
+  - API Reference: api-reference.md
+
+markdown_extensions:
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - admonition
+  - pymdownx.details
+  - attr_list

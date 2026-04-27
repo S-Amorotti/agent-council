@@ -1,0 +1,6 @@
+Create a backtrader momentum strategy for AAPL that:
+1. Uses a 20-day moving average crossover signal
+2. Includes position sizing (1% risk per trade)
+3. Logs each trade with entry/exit price and P&L
+4. Runs a backtest from 2020-01-01 to 2023-12-31 using yfinance data
+5. Prints a final summary: total return, max drawdown, Sharpe ratio
