@@ -1,4 +1,4 @@
-FROM python:3.10-slim
+FROM python:3.14-slim
 
 # System deps for native extension builds (numpy, pandas)
 RUN apt-get update && apt-get install -y --no-install-recommends \
